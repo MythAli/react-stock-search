@@ -3,7 +3,7 @@ import { Route, Switch, Redirect } from 'react-router-dom';
 
 import GlobalStyle from './GlobalStyle';
 import HomePage from './pages/Home/HomePage';
-import CompanyFinderPage from './pages/CompanyFinder/CompanyFinderPage';
+import SearchPage from './pages/Search/SearchPage';
 
 const App = () => {
   return (
@@ -16,8 +16,8 @@ const App = () => {
         <Route path='/home' exact>
           <HomePage />
         </Route>
-        <Route path='/company-finder' exact>
-          <CompanyFinderPage />
+        <Route path='/search' exact>
+          <SearchPage />
         </Route>
       </Switch>
     </Fragment>

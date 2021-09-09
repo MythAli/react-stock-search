@@ -1,16 +1,20 @@
 import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
-import axios from 'axios';
+import fetchData from '../../axios/axios';
 
 import { keyActions } from '../../store/key';
+import MainLabel from '../../components/UI/Labels/MainLabel';
+import MainInput from '../../components/UI/Inputs/MainInput';
+import MainErrorMessage from '../../components/UI/ErrorMessages/MainErrorMessage';
+import MainButton from '../../components/UI/Buttons/MainButton';
 import HomePageStyle from './HomePageStyle';
 
 const HomePage = () => {
   const history = useHistory();
   const dispatch = useDispatch();
 
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState(null);
   const keyRef = useRef();
 
   const formSubmitHandler = event => {
@@ -23,10 +27,10 @@ const HomePage = () => {
         if (!key) {
           throw new Error('Field cannot be empty');
         }
-        const request = await axios.get(
-          `https://www.alphavantage.co/query?function=SYMBOL_SEARCH&keywords=b&apikey=${key}`,
-        );
-        const data = request.data.bestMatches;
+
+        // Testing key validity:
+        const data = await fetchData(key, 'a'); // 'a' just for testing
+
         console.log(data);
 
         if (!data || !data.length) {
@@ -34,12 +38,12 @@ const HomePage = () => {
             'Something went wrong, make sure you inputed the right key!',
           );
         }
-        setErrorMessage(null);
+        setErrorMessage(() => null);
         dispatch(keyActions.access({ key }));
         localStorage.setItem('alphaVantageKey', key);
-        history.push('/company-finder');
+        history.push('/search');
       } catch (error) {
-        setErrorMessage(error.message);
+        setErrorMessage(() => error.message);
       }
     };
     testAccess();
@@ -48,10 +52,12 @@ const HomePage = () => {
   return (
     <HomePageStyle>
       <form className='api-key__form' onSubmit={formSubmitHandler}>
-        <label htmlFor='key'>Please enter a valid Alpha Vantage API key</label>
-        <input id='key' type='string' ref={keyRef} />
-        {errorMessage && <p className='error'>{errorMessage}</p>}
-        <button type='submit'>Next</button>
+        <MainLabel htmlFor='key'>
+          Please enter a valid Alpha Vantage API key
+        </MainLabel>
+        <MainInput id='key' ref={keyRef} />
+        {errorMessage && <MainErrorMessage>{errorMessage}</MainErrorMessage>}
+        <MainButton type='submit'>Next</MainButton>
       </form>
     </HomePageStyle>
   );

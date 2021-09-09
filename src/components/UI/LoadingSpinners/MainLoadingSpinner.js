@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-const LoadingSpinner = styled.div`
+const MainLoadingSpinner = styled.div`
   display: inline-block;
   width: 80px;
   height: 80px;
@@ -26,4 +26,4 @@ const LoadingSpinner = styled.div`
   }
 `;
 
-export default LoadingSpinner;
+export default MainLoadingSpinner;
