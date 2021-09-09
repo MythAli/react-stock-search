@@ -1,10 +1,8 @@
 import { Fragment } from 'react';
-import styled from 'styled-components';
 
-import MainInput from '../../UI/Inputs/MainInput';
-import MainLabel from '../../UI/Labels/MainLabel';
-
-const FilterOptionsStyle = styled.div``;
+import MainInput from '../../UI/MainInput';
+import MainLabel from '../../UI/MainLabel';
+import MainSelect from '../../UI/MainSelect';
 
 const filteringOptions = [
   { value: null, label: 'None' },
@@ -16,15 +14,14 @@ const filteringOptions = [
 ];
 
 const FilterOptions = ({
-  className,
   optionType,
   onOptionTypeChange,
   onOptionValueChange,
 }) => {
   return (
-    <FilterOptionsStyle className={className}>
+    <div>
       <MainLabel htmlFor='select-filter-option'>Filter Options</MainLabel>
-      <select
+      <MainSelect
         id='select-filter-option'
         name='select-filter-option'
         onChange={onOptionTypeChange}
@@ -36,7 +33,7 @@ const FilterOptions = ({
             </option>
           );
         })}
-      </select>
+      </MainSelect>
       {optionType && (
         <Fragment>
           <MainLabel>
@@ -45,7 +42,7 @@ const FilterOptions = ({
           <MainInput onChange={onOptionValueChange} />
         </Fragment>
       )}
-    </FilterOptionsStyle>
+    </div>
   );
 };
 

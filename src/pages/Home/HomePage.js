@@ -1,13 +1,13 @@
 import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
-import fetchData from '../../axios/axios';
+import { fetchCompanies } from '../../axios/axios';
 
 import { keyActions } from '../../store/key';
-import MainLabel from '../../components/UI/Labels/MainLabel';
-import MainInput from '../../components/UI/Inputs/MainInput';
-import MainErrorMessage from '../../components/UI/ErrorMessages/MainErrorMessage';
-import MainButton from '../../components/UI/Buttons/MainButton';
+import MainLabel from '../../components/UI/MainLabel';
+import MainInput from '../../components/UI/MainInput';
+import MainErrorMessage from '../../components/UI/MainErrorMessage';
+import MainButton from '../../components/UI/MainButton';
 import HomePageStyle from './HomePageStyle';
 
 const HomePage = () => {
@@ -29,11 +29,11 @@ const HomePage = () => {
         }
 
         // Testing key validity:
-        const data = await fetchData(key, 'a'); // 'a' just for testing
+        const data = await fetchCompanies(key, 'a'); // 'a' just for testing
 
-        console.log(data);
+        console.log(data.companies);
 
-        if (!data || !data.length) {
+        if (!data.companies || !data.companies.length) {
           throw new Error(
             'Something went wrong, make sure you inputed the right key!',
           );
