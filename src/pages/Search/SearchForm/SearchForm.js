@@ -79,7 +79,7 @@ const SearchForm = ({ onCompanySelect }) => {
         Please enter a Name/Symbol for the company you are looking for
       </Label>
       <Input id='company-name' onChange={setCompanyNameHandler} />
-      <p className='error'>{errorMessage}</p>
+      {errorMessage && <p className='error'>{errorMessage}</p>}
       <FilterOptions
         filterBy={filterBy}
         onFilterByChange={setFilterByHandler}

@@ -1,21 +1,14 @@
 import styled from 'styled-components';
 
 const MainLoadingSpinner = styled.div`
-  display: inline-block;
-  width: 80px;
-  height: 80px;
+  margin: auto;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  border: 0.5rem solid teal;
+  border-color: var(--main-grey) transparent var(--main-grey) transparent;
+  animation: spinner 0.5s linear infinite;
 
-  &:after {
-    content: ' ';
-    display: block;
-    width: 64px;
-    height: 64px;
-    margin: 8px;
-    border-radius: 50%;
-    border: 6px solid teal;
-    border-color: teal transparent teal transparent;
-    animation: spinner 1.2s linear infinite;
-  }
   @keyframes spinner {
     0% {
       transform: rotate(0deg);

@@ -13,11 +13,11 @@ const SearchFormStyle = styled.form`
   }
 
   input {
-    font-size: 1.5rem;
+    font-size: 2rem;
   }
 
   label {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
 
   .error {

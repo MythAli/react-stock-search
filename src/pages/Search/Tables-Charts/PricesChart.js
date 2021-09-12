@@ -19,7 +19,7 @@ const PricesChart = ({ data, timeFormat }) => {
   }
 
   return (
-    <div style={{ width: '100%', backgroundColor: 'yellow' }}>
+    <div style={{ width: '100%' }}>
       <Chart
         style={{ margin: 'auto' }}
         width={1800}

@@ -18,11 +18,12 @@ const HomePageStyle = styled.div`
       display: block;
       margin: auto;
       margin-bottom: 1rem;
+      font-size: 3rem;
     }
 
     button {
       padding: 0.5rem 2rem;
-      font-size: 2rem;
+      font-size: 3rem;
       font-weight: 500;
       color: var(--main-grey);
       outline: none;
@@ -38,6 +39,10 @@ const HomePageStyle = styled.div`
 
     .error {
       color: red;
+    }
+
+    a {
+      font-size: 2rem;
     }
   }
 `;
