@@ -5,7 +5,7 @@ import SearchForm from './SearchForm/SearchForm';
 import PricesChart from './Tables-Charts/PricesChart';
 import GlobalQuoteTable from './Tables-Charts/GlobalQuoteTable';
 import SMATable from './Tables-Charts/SMATable';
-import Overlay from '../../components/UI/Overlay';
+import Overlay from './Overlay';
 import { fetchPrices, fetchQuote, fetchSMA } from '../../axios/requests';
 import SearchPageStyle from './SearchPageStyle';
 
