@@ -24,8 +24,9 @@ const GlobalStyle = createGlobalStyle`
   }
 
   :root {
+    --main-title-text: #333;
     --main-grey: #333;
-    --main-background-grey: #d3d3d3;
+    --main-background-grey: #eeeeee;
   }
 `;
 

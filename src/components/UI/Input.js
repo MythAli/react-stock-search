@@ -6,7 +6,7 @@ const MainInput = styled.input.attrs(({ type }) => {
   };
 })`
   font-size: 2rem;
-  font-weight: 500;
+  font-weight: 800;
   padding: 0.5rem 0;
   color: var(--main-grey);
   border-radius: 0.4rem;
