@@ -11,7 +11,7 @@ export const queryGet = async ({ queryParams, config }) => {
   }
 
   if (response.data.Information) {
-    throw new Error(response.data.Information);
+    return { error: response.data.Information };
   }
 
   if (response.data['Error Message']) {
