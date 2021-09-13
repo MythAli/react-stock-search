@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import styled from 'styled-components';
 
 import Input from '../../../components/UI/Input';
@@ -44,12 +43,12 @@ const FilterOptions = ({ filterBy, onFilterByChange, onFilterValueChange }) => {
         })}
       </select>
       {filterBy && (
-        <Fragment>
+        <>
           <Label>
             {filteringOptions.find(({ value }) => value === filterBy).label}
           </Label>
           <Input onChange={onFilterValueChange} />
-        </Fragment>
+        </>
       )}
     </MainFilterOptionsStyle>
   );

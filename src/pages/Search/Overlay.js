@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import ReactDOM from 'react-dom';
 import styled from 'styled-components';
 
@@ -35,14 +34,14 @@ const portalElement = document.getElementById('overlays');
 
 const Overlay = () => {
   return (
-    <Fragment>
+    <>
       {ReactDOM.createPortal(
         <OverlayStyle>
           <LoadingSpinner />
         </OverlayStyle>,
         portalElement,
       )}
-    </Fragment>
+    </>
   );
 };
 

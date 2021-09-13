@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import SearchForm from './SearchForm/SearchForm';
@@ -18,6 +18,12 @@ const SearchPage = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
 
+  const setErrorMessageHandler = error => {
+    setErrorMessage(() => error);
+    setIsLoading(() => false);
+  };
+
+  // Getting key:
   const key =
     useSelector(state => state.key.key) ||
     localStorage.getItem('alphaVantageKey');
@@ -29,7 +35,7 @@ const SearchPage = () => {
     // Fetching Daily Prices:
     const timeSeriesDailyDataRequest = await fetchPrices(key, symbol, 'DAILY');
     if (timeSeriesDailyDataRequest.error) {
-      return setErrorMessage(timeSeriesDailyDataRequest.error);
+      return setErrorMessageHandler(timeSeriesDailyDataRequest.error);
     }
     settimeSeriesDailyData({
       companyName,
@@ -43,7 +49,7 @@ const SearchPage = () => {
       'MONTHLY',
     );
     if (timeSeriesMonthlyDataRequest.error) {
-      return setErrorMessage(timeSeriesMonthlyDataRequest.error);
+      return setErrorMessageHandler(timeSeriesMonthlyDataRequest.error);
     }
     setTimeSeriesMonthlyData({
       companyName,
@@ -53,44 +59,46 @@ const SearchPage = () => {
     // Fetching Global Quote:
     const globalQuoteRequest = await fetchQuote(key, symbol);
     if (globalQuoteRequest.error) {
-      return setErrorMessage(globalQuoteRequest.error);
+      return setErrorMessageHandler(globalQuoteRequest.error);
     }
     setGlobalQuote({ companyName, globalQuoteData: globalQuoteRequest });
 
     // Fetching SMA Analysis:
     const sMAAnalysisRequest = await fetchSMA(key, symbol);
     if (sMAAnalysisRequest.error) {
-      return setErrorMessage(sMAAnalysisRequest.error);
+      return setErrorMessageHandler(sMAAnalysisRequest.error);
     }
     setSMAAnalysisData({ companyName, sMAData: sMAAnalysisRequest });
+
     setIsLoading(() => false);
   };
 
   return (
     <SearchPageStyle>
-      {errorMessage ? (
-        <div className='message'>
-          <h1>Message</h1>
-          <p>{errorMessage}</p>
-        </div>
-      ) : (
-        <Fragment>
-          {isLoading && <Overlay />}
-          <SearchForm
-            className='search-form'
-            onCompanySelect={showCompanyDataHandler}
-          />
-
-          {timeSeriesDailyData && (
-            <PricesChart data={timeSeriesDailyData} timeFormat='Daily' />
-          )}
-          {timeSeriesMonthlyData && (
-            <PricesChart data={timeSeriesMonthlyData} timeFormat='Monthly' />
-          )}
-          {globalQuote && <GlobalQuoteTable data={globalQuote} />}
-          {sMAAnalysisData && <SMATable data={sMAAnalysisData} />}
-        </Fragment>
-      )}
+      <>
+        {isLoading && <Overlay />}
+        <SearchForm
+          className='search-form'
+          onCompanySelect={showCompanyDataHandler}
+        />
+        {errorMessage ? (
+          <div className='message'>
+            <h1>Message</h1>
+            <p>{errorMessage}</p>
+          </div>
+        ) : (
+          <>
+            {timeSeriesDailyData && (
+              <PricesChart data={timeSeriesDailyData} timeFormat='Daily' />
+            )}
+            {timeSeriesMonthlyData && (
+              <PricesChart data={timeSeriesMonthlyData} timeFormat='Monthly' />
+            )}
+            {globalQuote && <GlobalQuoteTable data={globalQuote} />}
+            {sMAAnalysisData && <SMATable data={sMAAnalysisData} />}
+          </>
+        )}
+      </>
     </SearchPageStyle>
   );
 };

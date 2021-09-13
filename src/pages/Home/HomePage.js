@@ -57,7 +57,11 @@ const HomePage = () => {
         <Input id='key' onChange={setKeyHandler} />
         {errorMessage && <p className='error'>{errorMessage}</p>}
         <button type='submit'>Next</button>
-        <a href='https://www.alphavantage.co/support/#api-key' target='_blank'>
+        <a
+          href='https://www.alphavantage.co/support/#api-key'
+          target='_blank'
+          rel='noreferrer'
+        >
           Or create a key here
         </a>
       </form>
